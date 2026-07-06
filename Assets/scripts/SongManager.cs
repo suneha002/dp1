@@ -36,13 +36,12 @@ public class SongManager : MonoBehaviour
     public static MidiFile midiFile;
 
     bool songStarted = false;
-    bool endShown = false;
+    bool endShown    = false;
+    bool songFailed  = false; // ← NEW
 
     void Awake()
     {
         Instance = this;
-
-        // ✅ Prevent audio from playing automatically on scene load
         audioSource.playOnAwake = false;
         audioSource.Stop();
     }
@@ -109,7 +108,6 @@ public class SongManager : MonoBehaviour
         }
     }
 
-    // ✅ Called by the Start button via UIManager
     public void BeginSong()
     {
         if (!songStarted)
@@ -129,6 +127,12 @@ public class SongManager : MonoBehaviour
         return songStarted;
     }
 
+    public void StopSong()
+    {
+        songFailed = true; // ← NEW: mark as failed so Update() doesn't trigger ShowEndMenu()
+        audioSource.Stop();
+    }
+
     public static double GetAudioSourceTime()
     {
         return
@@ -138,16 +142,15 @@ public class SongManager : MonoBehaviour
 
     void Update()
     {
-        // ✅ Only check for song end after it has actually started
-        if (!songStarted)
-            return;
+        if (!songStarted) return;
+        if (songFailed)   return; // ← NEW: skip end check if player failed
 
         if (!audioSource.isPlaying &&
             audioSource.time > 0 &&
             !endShown)
         {
             endShown = true;
-            FindObjectOfType<UIManager>().ShowEndMenu();
+            FindObjectOfType<UIManager>().ShowEndMenu(); // only reached on natural song completion
         }
     }
 }

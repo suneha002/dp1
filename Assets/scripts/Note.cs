@@ -7,9 +7,20 @@ public class Note : MonoBehaviour
     double timeInstantiated;
     public float assignedTime;
     void Start()
-    {
-        timeInstantiated = SongManager.GetAudioSourceTime();
-    }
+{
+    timeInstantiated = SongManager.GetAudioSourceTime();
+
+    StartCoroutine(InitTrail());
+}
+
+IEnumerator InitTrail()
+{
+    TrailRenderer trail = GetComponent<TrailRenderer>();
+    trail.enabled = false;
+    yield return null;
+    trail.enabled = true;
+    trail.Clear();
+}
 
     // Update is called once per frame
     void Update()

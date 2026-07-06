@@ -10,17 +10,25 @@ public class ScoreManager : MonoBehaviour
     public AudioSource missSFX;
     public TMPro.TextMeshPro scoreText;
 
-    static int score = 0;
-    static int streak = 0;
+    static int score             = 0;
+    static int streak            = 0;
+    static int hitCount          = 0;
+    static int missCount_static  = 0;
+    static int totalMoney        = 0;
 
-    float bonusPercent = 0f;
+    int missCount    = 0;
+    public int maxMisses = 5;
+
+    // ── Public getters for UIManager ──────────────────────────────────────
+    public static int GetScore()  => score;
+    public static int GetHits()   => hitCount;
+    public static int GetMisses() => missCount_static;
+    public static int GetMoney()  => totalMoney;
 
     void Awake()
     {
         Instance = this;
-
-        // ✅ Prevent SFX from auto-playing on scene load
-        hitSFX.playOnAwake = false;
+        hitSFX.playOnAwake  = false;
         missSFX.playOnAwake = false;
         hitSFX.Stop();
         missSFX.Stop();
@@ -28,62 +36,63 @@ public class ScoreManager : MonoBehaviour
 
     void Start()
     {
-        score = 0;
-        streak = 0;
-        bonusPercent = 0f;
-
+        score            = 0;
+        streak           = 0;
+        hitCount         = 0;
+        missCount_static = 0;
+        totalMoney       = 0;
+        missCount        = 0;
         UpdateScoreText();
     }
 
     public static void Hit()
     {
-        // ✅ Ignore hits before the song has started
         if (!SongManager.Instance.IsSongStarted())
             return;
 
         streak++;
+        StreakBar.Instance.UpdateBar(streak);
+        hitCount++;
 
-        Instance.UpdateBonus();
+        int points = 100;
 
-        float basePoints = 10f;
-        float bonusPoints = basePoints * Instance.bonusPercent;
+        if      (streak % 15 == 0) points += 300;
+        else if (streak % 10 == 0) points += 250;
+        else if (streak % 5  == 0) points += 200;
 
-        score += Mathf.RoundToInt(basePoints + bonusPoints);
+        score += points;
+
+        if      (streak % 15 == 0) totalMoney += 300;
+        else if (streak % 10 == 0) totalMoney += 200;
+        else if (streak % 5  == 0) totalMoney += 100;
 
         Instance.hitSFX.Play();
-
         Instance.UpdateScoreText();
+        ClapEffect.Instance.PlayClap();
     }
 
     public static void Miss()
     {
-        // ✅ Ignore misses before the song has started
         if (!SongManager.Instance.IsSongStarted())
             return;
 
         streak = 0;
-        Instance.bonusPercent = 0f;
-
+        StreakBar.Instance.ResetBar();
+        missCount_static++;
+        Instance.missCount++;
         Instance.missSFX.Play();
+
+        if (Instance.missCount >= Instance.maxMisses)
+        {
+            FindObjectOfType<UIManager>().ShowRetryMenu(); // ← fixed: was ShowEndMenu()
+            SongManager.Instance.StopSong();
+        }
 
         Instance.UpdateScoreText();
     }
 
-    void UpdateBonus()
-    {
-        if (streak >= 10)
-            bonusPercent = 0.10f;
-        else if (streak >= 5)
-            bonusPercent = 0.05f;
-        else
-            bonusPercent = 0f;
-    }
-
     void UpdateScoreText()
     {
-        scoreText.text =
-            "Score: " + score +
-            "\nStreak: " + streak +
-            "\nBonus: " + (bonusPercent * 100) + "%";
+        scoreText.text = score.ToString();
     }
 }

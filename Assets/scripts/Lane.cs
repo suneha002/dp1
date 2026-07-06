@@ -11,6 +11,7 @@ public class Lane : MonoBehaviour
 
     public Key input;
     public GameObject notePrefab;
+     public Transform arrowTransform; // ← drag your arrow GameObject here in Inspector
 
     List<Note> notes = new List<Note>();
     public List<double> timeStamps = new List<double>();
@@ -102,19 +103,22 @@ public class Lane : MonoBehaviour
         }
     }
 
-    private void Hit()
-    {
-        ScoreManager.Hit();
+   
 
-        if (input == Key.LeftArrow)
-            RCharacterController.Instance.ShowLeft();
-        else if (input == Key.RightArrow)
-            RCharacterController.Instance.ShowRight();
-        else if (input == Key.UpArrow)
-            RCharacterController.Instance.ShowUp();
-        else if (input == Key.DownArrow)
-            RCharacterController.Instance.ShowDown();
-    }
+private void Hit()
+{
+    ScoreManager.Hit();
+    HitSparkle.Instance.Spawn(arrowTransform.position); // ← ADD THIS
+
+    if (input == Key.LeftArrow)
+        RCharacterController.Instance.ShowLeft();
+    else if (input == Key.RightArrow)
+        RCharacterController.Instance.ShowRight();
+    else if (input == Key.UpArrow)
+        RCharacterController.Instance.ShowUp();
+    else if (input == Key.DownArrow)
+        RCharacterController.Instance.ShowDown();
+}
 
     private void Miss()
     {

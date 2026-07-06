@@ -20,24 +20,6 @@ TextureImporter:
   - first:
       213: 1367903384823974624
     second: q2_5
-  - first:
-      213: -4779632688885136043
-    second: q2_6
-  - first:
-      213: 754404832649356582
-    second: q2_7
-  - first:
-      213: 3500295750087632870
-    second: q2_8
-  - first:
-      213: 4000855193254197238
-    second: q2_9
-  - first:
-      213: -1588016202901629522
-    second: q2_10
-  - first:
-      213: -4747848477218273938
-    second: q2_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -137,9 +119,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1865
-        width: 1062
-        height: 596
+        y: 1071
+        width: 1050
+        height: 597
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -158,10 +140,10 @@ TextureImporter:
       name: q2_1
       rect:
         serializedVersion: 2
-        x: 115
-        y: 2217
-        width: 1174
-        height: 1175
+        x: 86
+        y: 136
+        width: 1173
+        height: 1174
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -180,10 +162,10 @@ TextureImporter:
       name: q2_2
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 2443
-        width: 597
-        height: 1057
+        x: 2225
+        y: 107
+        width: 1174
+        height: 1174
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -202,10 +184,10 @@ TextureImporter:
       name: q2_3
       rect:
         serializedVersion: 2
-        x: 1833
-        y: 2453
-        width: 596
-        height: 1047
+        x: 2451
+        y: 1038
+        width: 1049
+        height: 597
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -224,10 +206,10 @@ TextureImporter:
       name: q2_4
       rect:
         serializedVersion: 2
-        x: 2196
-        y: 2245
-        width: 1173
-        height: 1174
+        x: 1005
+        y: 0
+        width: 597
+        height: 1063
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -246,138 +228,6 @@ TextureImporter:
       name: q2_5
       rect:
         serializedVersion: 2
-        x: 2439
-        y: 1898
-        width: 1061
-        height: 597
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0eacc7b81e4cbf210800000000000000
-      internalID: 1367903384823974624
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: q2_6
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 1071
-        width: 1050
-        height: 597
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 555082e94655badb0800000000000000
-      internalID: -4779632688885136043
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: q2_7
-      rect:
-        serializedVersion: 2
-        x: 86
-        y: 136
-        width: 1173
-        height: 1174
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 62527e2c23f287a00800000000000000
-      internalID: 754404832649356582
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: q2_8
-      rect:
-        serializedVersion: 2
-        x: 2225
-        y: 107
-        width: 1174
-        height: 1174
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6e768c8707c839030800000000000000
-      internalID: 3500295750087632870
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: q2_9
-      rect:
-        serializedVersion: 2
-        x: 2451
-        y: 1038
-        width: 1049
-        height: 597
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6f771bfc994e58730800000000000000
-      internalID: 4000855193254197238
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: q2_10
-      rect:
-        serializedVersion: 2
-        x: 1005
-        y: 0
-        width: 597
-        height: 1063
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ea5db785dab36f9e0800000000000000
-      internalID: -1588016202901629522
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: q2_11
-      rect:
-        serializedVersion: 2
         x: 1871
         y: 0
         width: 597
@@ -390,8 +240,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e65860417f04c1eb0800000000000000
-      internalID: -4747848477218273938
+      spriteID: 0eacc7b81e4cbf210800000000000000
+      internalID: 1367903384823974624
       vertices: []
       indices: 
       edges: []
@@ -412,16 +262,10 @@ TextureImporter:
     nameFileIdTable:
       q2_0: 3009663317672428558
       q2_1: -6282849204473320373
-      q2_10: -1588016202901629522
-      q2_11: -4747848477218273938
       q2_2: 2916304245888748002
       q2_3: 388592455992985602
       q2_4: 2455967213341955453
       q2_5: 1367903384823974624
-      q2_6: -4779632688885136043
-      q2_7: 754404832649356582
-      q2_8: 3500295750087632870
-      q2_9: 4000855193254197238
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
